@@ -1,0 +1,21 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Đăng nhập</h5>
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="mb-3">
+            <label class="form-label">Tài khoản / Email</label>
+            <input formControlName="usernameOrEmail" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mật khẩu</label>
+            <input type="password" formControlName="password" class="form-control" />
+          </div>
+          <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+          <button class="btn btn-primary" [disabled]="loading">Đăng nhập</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

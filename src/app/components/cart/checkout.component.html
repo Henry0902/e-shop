@@ -1,0 +1,9 @@
+<div class="card">
+  <div class="card-body">
+    <h5>Thanh toán</h5>
+    <p>Kiểm tra giỏ hàng rồi xác nhận đặt hàng.</p>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+    <div *ngIf="success" class="alert alert-success">Đặt hàng thành công!</div>
+    <button class="btn btn-success" (click)="placeOrder()" [disabled]="loading">Xác nhận đặt hàng</button>
+  </div>
+</div>
