@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CurrencyPipe, NgIf } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Product } from '../../models/product.model';
 import { ProductService } from '../../services/product.service';
@@ -10,7 +10,7 @@ import { CartService } from '../../services/cart.service';
   selector: 'app-product-detail',
   templateUrl: './product-detail.component.html',
   standalone: true,
-  imports: [CurrencyPipe, NgIf, FormsModule],
+  imports: [CurrencyPipe, FormsModule],
 })
 export class ProductDetailComponent implements OnInit {
   product?: Product;

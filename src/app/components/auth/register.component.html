@@ -16,8 +16,12 @@
             <label class="form-label">Mật khẩu</label>
             <input type="password" formControlName="password" class="form-control" />
           </div>
-          <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
-          <div *ngIf="success" class="alert alert-success">Đăng ký thành công — chuyển hướng sang đăng nhập...</div>
+          @if (error) {
+            <div class="alert alert-danger">{{ error }}</div>
+          }
+          @if (success) {
+            <div class="alert alert-success">Đăng ký thành công — chuyển hướng sang đăng nhập...</div>
+          }
           <button class="btn btn-success" [disabled]="loading">Đăng ký</button>
         </form>
       </div>

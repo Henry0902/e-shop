@@ -1,19 +1,25 @@
-<div *ngIf="loading" class="text-center">Đang tải...</div>
-<div *ngIf="product" class="card">
-  <div class="row g-0">
-    <div class="col-md-4">
-  <img *ngIf="product.imageUrl" [src]="product.imageUrl" class="img-fluid" />
-    </div>
-    <div class="col-md-8">
-      <div class="card-body">
-  <h3 class="card-title">{{ product.name }}</h3>
-  <p>{{ product.description }}</p>
-  <h4>{{ product.price | currency:'VND' }}</h4>
-        <div class="d-flex align-items-center">
-          <input type="number" class="form-control w-25 me-2" [(ngModel)]="qty" min="1" />
-          <button class="btn btn-success" (click)="addToCart()">Thêm vào giỏ</button>
+@if (loading) {
+  <div class="text-center">Đang tải...</div>
+}
+@if (product) {
+  <div class="card">
+    <div class="row g-0">
+      <div class="col-md-4">
+        @if (product.imageUrl) {
+          <img [src]="product.imageUrl" class="img-fluid" />
+        }
+      </div>
+      <div class="col-md-8">
+        <div class="card-body">
+          <h3 class="card-title">{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <h4>{{ product.price | currency:'VND' }}</h4>
+          <div class="d-flex align-items-center">
+            <input type="number" class="form-control w-25 me-2" [(ngModel)]="qty" min="1" />
+            <button class="btn btn-success" (click)="addToCart()">Thêm vào giỏ</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+}
